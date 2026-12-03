@@ -34,6 +34,14 @@ export const galleryLayout: ReadonlyArray<{ name: ImageName; shape: TileShape }>
  */
 export const SHOW_GALLERY_PLACEHOLDERS = false;
 
+/**
+ * Supplied photos held back from the gallery until the owner confirms them.
+ * gallery-1 (frontage at dusk) shows a "SULOCH…" sign – confirm it is this
+ * property before re-enabling.
+ */
+export const HIDDEN_PHOTOS: readonly ImageName[] = ['gallery-1'];
+
 export const galleryItems = galleryLayout.filter(
-  (item) => SHOW_GALLERY_PLACEHOLDERS || getImage(item.name).available,
+  (item) =>
+    !HIDDEN_PHOTOS.includes(item.name) && (SHOW_GALLERY_PLACEHOLDERS || getImage(item.name).available),
 );

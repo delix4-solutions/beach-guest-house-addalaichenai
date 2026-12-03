@@ -16,16 +16,44 @@ const MANIFEST = 'src/data/image-manifest.json';
 const TARGET_WIDTHS = [640, 1280, 1920];
 const MAX = 1920;
 
+/**
+ * Edge trims applied before resizing (fractions of width/height). Originals in
+ * images-src/ stay untouched. Used to remove the AI-editor sparkle mark (✦) that
+ * sits in the bottom-right corner of some supplied photos – it lies within the
+ * rightmost ~6.5%, so an 8% right trim clears it without touching the subject.
+ * Remove an entry once the owner supplies an unedited original.
+ */
+const TRIM = {
+  'gallery-2': { right: 0.08 },
+  hall: { right: 0.08 },
+  'room-ac': { right: 0.08 },
+  'room-nonac': { right: 0.08 },
+};
+
 await mkdir(OUT, { recursive: true });
 const files = (await readdir(SRC)).filter((f) => /\.(jpe?g|png)$/i.test(f)).sort();
 const manifest = {};
 
 for (const file of files) {
   const name = basename(file, extname(file)).toLowerCase();
-  const input = sharp(join(SRC, file)).rotate(); // respect EXIF orientation
-  const meta = await input.metadata();
-  const srcW = meta.autoOrient?.width ?? meta.width;
-  const srcH = meta.autoOrient?.height ?? meta.height;
+  const oriented = sharp(join(SRC, file)).rotate(); // respect EXIF orientation
+  const meta = await oriented.metadata();
+  const fullW = meta.autoOrient?.width ?? meta.width;
+  const fullH = meta.autoOrient?.height ?? meta.height;
+
+  const trim = TRIM[name];
+  let input = oriented;
+  let srcW = fullW;
+  let srcH = fullH;
+  if (trim) {
+    const left = Math.round(fullW * (trim.left ?? 0));
+    const top = Math.round(fullH * (trim.top ?? 0));
+    srcW = Math.round(fullW * (1 - (trim.left ?? 0) - (trim.right ?? 0)));
+    srcH = Math.round(fullH * (1 - (trim.top ?? 0) - (trim.bottom ?? 0)));
+    // Materialise the crop so later resizes operate on the trimmed image.
+    const cropped = await oriented.extract({ left, top, width: srcW, height: srcH }).toBuffer();
+    input = sharp(cropped);
+  }
 
   const fallbackW = Math.min(srcW, MAX);
   const fallback = await input
@@ -45,7 +73,7 @@ for (const file of files) {
   }
 
   manifest[name] = { width: fallback.width, height: fallback.height, widths };
-  console.log(`${name.padEnd(12)} ${srcW}×${srcH} → jpg ${Math.round(fallback.size / 1024)}KB, webp ${widths.join('/')}`);
+  console.log(`${name.padEnd(12)} ${srcW}×${srcH}${trim ? ' (trimmed)' : ''} → jpg ${Math.round(fallback.size / 1024)}KB, webp ${widths.join('/')}`);
 }
 
 // Social-sharing image (1200×630) cropped from the real hero photo.

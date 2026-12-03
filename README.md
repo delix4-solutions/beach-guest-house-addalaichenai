@@ -91,8 +91,19 @@ Any name without a photo renders a neutral "Photo coming soon" tile. In the gall
 hidden unless `SHOW_GALLERY_PLACEHOLDERS` is set to `true` in `src/data/gallery.ts`.
 Add alt text for new photos under `alt` in `translations.ts` (both languages).
 
+Two switches cover photos that aren't final yet:
+- **`TRIM`** in `scripts/optimize-images.mjs` crops edges off specific photos. It currently trims 8% from
+  the right of `gallery-2`, `hall`, `room-ac` and `room-nonac` to remove an AI-editor mark (✦). Delete
+  an entry once the owner supplies an unedited original.
+- **`HIDDEN_PHOTOS`** in `src/data/gallery.ts` keeps supplied photos out of the gallery. It currently
+  holds `gallery-1`, the frontage photo, pending the owner's confirmation of the signage.
+
 ## SEO
 
+- **Demo mode (default): the site is hidden from search engines.** Every build adds
+  `<meta name="robots" content="noindex, nofollow">` and omits the sitemap. Once the owner approves
+  the site, set `ALLOW_INDEXING=true` and rebuild. `robots.txt` always allows crawling, because search
+  engines need to fetch the page to see its `noindex` tag.
 - Title, description, Open Graph and Twitter tags are generated into `index.html` by `seo.config.ts`.
 - **LodgingBusiness JSON-LD** is built from `business.ts` at build time: name, phone, locality-level
   address, Google Maps link, check-in/out, price range, confirmed amenities and the two room offers.
@@ -112,8 +123,10 @@ and [Schema Markup Validator](https://validator.schema.org/).
 1. Push the repository to GitHub/GitLab/Bitbucket.
 2. In Vercel: **Add New → Project → Import** the repository.
 3. Vercel detects **Vite** from `vercel.json` (build `npm run build`, output `dist`). No changes needed.
-4. *(Recommended once a custom domain is attached)* **Settings → Environment Variables:** add
-   `SITE_URL = https://your-domain` and redeploy, so canonical/OG tags use the custom domain.
+4. **When the owner approves the site (going live):** under **Settings → Environment Variables** add
+   `ALLOW_INDEXING = true` (lets Google index it) and, once a custom domain is attached,
+   `SITE_URL = https://your-domain` (canonical/OG tags and sitemap). Then redeploy.
+   Until then, leave both unset – the demo stays out of search results.
 5. Deploy. `vercel.json` sets long-term caching for hashed assets and one week for photos.
 
 CLI alternative: `npm i -g vercel && vercel` (preview) → `vercel --prod`.

@@ -58,7 +58,7 @@ All brief targets are met. Mobile performance sits at the 90 target; see "Perfor
 | AC and Non-AC room messages match the brief exactly, and are distinct | ✅ |
 | Tamil versions of all three messages | ✅ |
 | All messages URL-encoded with `encodeURIComponent` | ✅ |
-| Gallery: 13 tiles, masonry grid with no gaps (desktop 4×6, mobile 2×12) | ✅ |
+| Gallery: 12 tiles, masonry grid with no gaps (desktop 4×5, mobile 2×10) | ✅ |
 | Lightbox: opens, counter, captions, prev/next, ←/→ keys, wrap-around, Esc, close button | ✅ |
 | Lightbox: swipe left/right on touch; short swipes ignored | ✅ |
 | Lightbox: focus trapped, focus returned to the tile, background scroll locked | ✅ |
@@ -74,6 +74,7 @@ All brief targets are met. Mobile performance sits at the 90 target; see "Perfor
 | Open Graph + Twitter card tags; 1200×630 social image from the real hero photo | ✅ |
 | Canonical, `og:url`, `og:image`, `sitemap.xml` generated when `SITE_URL` is set (verified) | ✅ |
 | `robots.txt` | ✅ |
+| Demo hidden from search engines: `noindex, nofollow` by default; `ALLOW_INDEXING=true` switches to indexable + sitemap (both modes verified) | ✅ |
 | LodgingBusiness JSON-LD – valid JSON, schema.org properties only | ✅ |
 | One `h1`, no skipped heading levels, semantic landmarks | ✅ |
 | Every image has descriptive alt text (English and Tamil) | ✅ |
@@ -151,10 +152,10 @@ Each was caught by the automated checks or by screenshot review, then fixed and 
 ## Open items before going live
 
 1. **Confirm the AC vs Non-AC bedroom photos with the owner.** They were assigned by best guess.
-2. **Photo edits:** several photos carry a Gemini AI-edit mark, visible full-screen in the lightbox. Request the owner's originals, or confirm the edits are acceptable.
-3. **Frontage photo signage:** the dusk frontage photo shows a sign reading "SULOCH…". Confirm with the owner that it's the same property and they're happy to use it.
+2. **Photo edits – mitigated.** Four photos (`gallery-2`, `hall`, `room-ac`, `room-nonac`) carried a Gemini AI-edit mark. The image pipeline now trims 8% from their right edge, which removes the mark. Still ask the owner for unedited originals.
+3. **Frontage photo – hidden.** The dusk frontage photo (`gallery-1`) shows a "SULOCH…" sign, so it's held back from the gallery. Re-enable it in `src/data/gallery.ts` once the owner confirms it's this property.
 4. **Functions area photo:** if the covered open-air hall (`gallery-6`) is the functions area, it can replace the wave illustration on the Functions & Events card.
 5. **Missing photos:** `gallery-7` to `gallery-12` have no photos yet. They're hidden until supplied.
 6. **Tamil review:** have a native Tamil speaker from the area (ideally the owner) read the Tamil text once.
-7. **Domain:** set `SITE_URL` on Vercel once a custom domain is attached.
+7. **Going live:** set `ALLOW_INDEXING=true` (and `SITE_URL` once a custom domain is attached) on Vercel. Until then the demo stays out of search results.
 8. **Validate after deployment** with Google's Rich Results Test, then submit the sitemap in Search Console.

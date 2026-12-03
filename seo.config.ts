@@ -7,6 +7,9 @@
  * require an absolute address (canonical, og:url, og:image, sitemap) are omitted
  * rather than pointing at a made-up domain.
  *
+ * Indexing: OFF by default (demo). The page gets <meta name="robots" content="noindex, nofollow">
+ * and no sitemap until ALLOW_INDEXING=true is set for the approved, live site.
+ *
  * DATA RULE: only verified facts from src/data/business.ts. No coordinates,
  * postal address, e-mail, opening hours or third-party ratings.
  */
@@ -20,6 +23,10 @@ export const META = {
   ogImage: '/images/og-image.jpg',
   ogImageAlt: 'Tiled garden patio lined with coconut palms, opening onto the beach at Beach Guest House, Addalaichenai',
 };
+
+export function indexingAllowed(env: NodeJS.ProcessEnv = process.env): boolean {
+  return env.ALLOW_INDEXING === 'true';
+}
 
 export function resolveSiteUrl(env: NodeJS.ProcessEnv = process.env): string | undefined {
   const raw =
@@ -92,6 +99,7 @@ const safeJson = (value: unknown) => JSON.stringify(value, null, 2).replace(/</g
 
 export function seoPlugin(): Plugin {
   const siteUrl = resolveSiteUrl();
+  const allowIndexing = indexingAllowed();
   let isSsrBuild = false;
 
   return {
@@ -116,14 +124,22 @@ export function seoPlugin(): Plugin {
       return html
         .replaceAll('%META_TITLE%', META.title)
         .replaceAll('%META_DESCRIPTION%', META.description)
+        .replace(
+          '<!-- %SEO_ROBOTS% -->',
+          allowIndexing
+            ? '<meta name="robots" content="index, follow" />'
+            : '<!-- Demo: hidden from search engines until ALLOW_INDEXING=true -->\n    <meta name="robots" content="noindex, nofollow" />',
+        )
         .replace('<!-- %SEO_URL_TAGS% -->', urlTags)
         .replace('<!-- %SEO_JSON_LD% -->', jsonLd);
     },
     generateBundle() {
       if (isSsrBuild) return;
-      const robots = ['User-agent: *', 'Allow: /', ...(siteUrl ? ['', `Sitemap: ${siteUrl}/sitemap.xml`] : [])].join('\n');
+      // Crawling stays allowed so search engines can read the page's noindex tag.
+      const withSitemap = Boolean(siteUrl) && allowIndexing;
+      const robots = ['User-agent: *', 'Allow: /', ...(withSitemap ? ['', `Sitemap: ${siteUrl}/sitemap.xml`] : [])].join('\n');
       this.emitFile({ type: 'asset', fileName: 'robots.txt', source: robots + '\n' });
-      if (siteUrl) {
+      if (withSitemap) {
         this.emitFile({
           type: 'asset',
           fileName: 'sitemap.xml',
