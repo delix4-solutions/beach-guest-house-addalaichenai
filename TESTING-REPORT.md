@@ -10,7 +10,7 @@
 | Area | Result |
 | --- | --- |
 | Automated browser checks (Playwright, Chromium) | **250 passed, 0 failed** |
-| Responsive sweep – 8 widths × 2 languages | **16 / 16 clean** (no overflow, clipping, console errors or small touch targets) |
+| Responsive sweep – 8 widths × 2 languages | **16 / 16 clean** (no page overflow, text spilling out of containers, clipping, console errors or small touch targets) |
 | TypeScript / production build | **No errors** |
 | Browser console (EN + TA, all interactions) | **No errors or warnings** – including React hydration |
 | Lighthouse – desktop | **Performance 100 · Accessibility 100 · Best Practices 100 · SEO 100** |
@@ -139,6 +139,7 @@ Each was caught by the automated checks or by screenshot review, then fixed and 
 - Tamil desktop navigation was crowded at 1024 px. The full nav now starts at 1280 px in Tamil.
 - The hero wave divider squeezed the hero text on mobile, and the highlights card overlap collapsed (margin collapse). Both fixed.
 - Tamil headline split a word mid-word and pushed "View Rooms" below the fold. Fixed.
+- Tamil check-in time ran outside its card at desktop widths (no line-break point between the two times). Fixed, and a new check now verifies that no text spills outside its container, at every width in both languages. It also caught two Tamil highlight labels 3–5 px too wide at 360 px, now fixed.
 - Tamil text was reviewed in full and six phrases corrected, including புகலிடம் (implies "asylum") and a missing sandhi in all WhatsApp messages.
 - Lighthouse findings fixed:
   - contrast on sand backgrounds;

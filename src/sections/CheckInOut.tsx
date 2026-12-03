@@ -47,13 +47,15 @@ export function CheckInOut() {
                   {label}
                 </h3>
                 <p className="mt-2 font-display text-[1.625rem] leading-tight font-medium text-navy-900 sm:text-[1.875rem] ta:font-tamil ta:text-xl ta:font-semibold">
-                  <time dateTime={times.from} className="whitespace-nowrap">
-                    {from}
-                  </time>
-                  <span aria-hidden="true" className="mx-2 text-muted">
-                    –
-                  </span>
-                  <span className="sr-only"> {c.to} </span>
+                  {/* "from –" stays together; the explicit space lets the line wrap before "to"
+                      (JSX drops whitespace between elements, which previously caused overflow). */}
+                  <span className="whitespace-nowrap">
+                    <time dateTime={times.from}>{from}</time>{' '}
+                    <span aria-hidden="true" className="text-muted">
+                      –
+                    </span>
+                  </span>{' '}
+                  <span className="sr-only">{c.to} </span>
                   <time dateTime={times.to} className="whitespace-nowrap">
                     {to}
                   </time>
