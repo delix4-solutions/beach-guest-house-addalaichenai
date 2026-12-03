@@ -1,0 +1,117 @@
+{
+  "beach-1": {
+    "width": 1200,
+    "height": 1600,
+    "widths": [
+      640,
+      1200
+    ]
+  },
+  "gallery-1": {
+    "width": 1448,
+    "height": 1086,
+    "widths": [
+      640,
+      1280,
+      1448
+    ]
+  },
+  "gallery-2": {
+    "width": 1307,
+    "height": 800,
+    "widths": [
+      640,
+      1280,
+      1307
+    ]
+  },
+  "gallery-3": {
+    "width": 1600,
+    "height": 1298,
+    "widths": [
+      640,
+      1280,
+      1600
+    ]
+  },
+  "gallery-4": {
+    "width": 1292,
+    "height": 924,
+    "widths": [
+      640,
+      1280,
+      1292
+    ]
+  },
+  "gallery-5": {
+    "width": 1368,
+    "height": 888,
+    "widths": [
+      640,
+      1280,
+      1368
+    ]
+  },
+  "gallery-6": {
+    "width": 1200,
+    "height": 1600,
+    "widths": [
+      640,
+      1200
+    ]
+  },
+  "hall": {
+    "width": 1422,
+    "height": 752,
+    "widths": [
+      640,
+      1280,
+      1422
+    ]
+  },
+  "hero": {
+    "width": 1600,
+    "height": 945,
+    "widths": [
+      640,
+      1280,
+      1600
+    ]
+  },
+  "kitchen": {
+    "width": 1600,
+    "height": 904,
+    "widths": [
+      640,
+      1280,
+      1600
+    ]
+  },
+  "parking": {
+    "width": 1600,
+    "height": 807,
+    "widths": [
+      640,
+      1280,
+      1600
+    ]
+  },
+  "room-ac": {
+    "width": 1527,
+    "height": 704,
+    "widths": [
+      640,
+      1280,
+      1527
+    ]
+  },
+  "room-nonac": {
+    "width": 1527,
+    "height": 704,
+    "widths": [
+      640,
+      1280,
+      1527
+    ]
+  }
+}
