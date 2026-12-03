@@ -9,7 +9,7 @@
 
 | Area | Result |
 | --- | --- |
-| Automated browser checks (Playwright, Chromium) | **250 passed, 0 failed** |
+| Automated browser checks (Playwright, Chromium) | **273 passed, 0 failed** |
 | Responsive sweep – 8 widths × 2 languages | **16 / 16 clean** (no page overflow, text spilling out of containers, clipping, console errors or small touch targets) |
 | TypeScript / production build | **No errors** |
 | Browser console (EN + TA, all interactions) | **No errors or warnings** – including React hydration |
@@ -53,12 +53,17 @@ All brief targets are met. Mobile performance sits at the 90 target; see "Perfor
 | Navigation links scroll to the right section, below the sticky header | ✅ |
 | Active nav item follows scroll (Perfect For / Check-in highlight Facilities) | ✅ |
 | Language switch EN ↔ TA: instant, no reload, scroll position kept, remembered on return | ✅ |
-| **9 WhatsApp links** – all to +94 77 230 9128, new tab, `rel="noopener noreferrer"` | ✅ |
+| **10 WhatsApp links** – all to the demo number 070 404 2422 during the demo, new tab, `rel="noopener noreferrer"` | ✅ |
 | General booking message – 7 links match the brief word for word (decoded) | ✅ |
 | AC and Non-AC room messages match the brief exactly, and are distinct | ✅ |
 | Tamil versions of all three messages | ✅ |
 | All messages URL-encoded with `encodeURIComponent` | ✅ |
-| Gallery: 12 tiles, masonry grid with no gaps (desktop 4×5, mobile 2×10) | ✅ |
+| Gallery: 9 tiles, masonry grid with no gaps (desktop 4×4, mobile 2×8) – weak roof/ceiling shots held back | ✅ |
+| Functions & Events "Enquire on WhatsApp" opens a dedicated functions enquiry message (EN/TA) | ✅ |
+| "4.2 ★ · Read our 89 reviews on Google" links (Location + footer) open the Google listing | ✅ |
+| Footer credit links to delix4.com (new tab) | ✅ |
+| Fresh incognito visit opens in English, even with a Tamil browser language | ✅ |
+| Floating WhatsApp button 80 px above the bottom edge (clears Netlify's badge) at every width | ✅ |
 | Lightbox: opens, counter, captions, prev/next, ←/→ keys, wrap-around, Esc, close button | ✅ |
 | Lightbox: swipe left/right on touch; short swipes ignored | ✅ |
 | Lightbox: focus trapped, focus returned to the tile, background scroll locked | ✅ |
@@ -72,7 +77,7 @@ All brief targets are met. Mobile performance sits at the 90 target; see "Perfor
 | --- | --- |
 | Title and meta description exactly as specified | ✅ |
 | Open Graph + Twitter card tags; 1200×630 social image from the real hero photo | ✅ |
-| Canonical, `og:url`, `og:image`, `sitemap.xml` generated when `SITE_URL` is set (verified) | ✅ |
+| Canonical, `og:url`, absolute `og:image` (1200×630, 144 KB – suits WhatsApp link previews) present on the demo URL | ✅ |
 | `robots.txt` | ✅ |
 | Demo hidden from search engines: `noindex, nofollow` by default; `ALLOW_INDEXING=true` switches to indexable + sitemap (both modes verified) | ✅ |
 | LodgingBusiness JSON-LD – valid JSON, schema.org properties only | ✅ |
@@ -152,11 +157,13 @@ Each was caught by the automated checks or by screenshot review, then fixed and 
 
 ## Open items before going live
 
+0. **Switch WhatsApp to the owner's number:** set `DEMO_WHATSAPP_NUMBER = null` in `src/data/business.ts`. The demo uses 070 404 2422.
 1. **Confirm the AC vs Non-AC bedroom photos with the owner.** They were assigned by best guess.
 2. **Photo edits – mitigated.** Four photos (`gallery-2`, `hall`, `room-ac`, `room-nonac`) carried a Gemini AI-edit mark. The image pipeline now trims 8% from their right edge, which removes the mark. Still ask the owner for unedited originals.
 3. **Frontage photo – hidden.** The dusk frontage photo (`gallery-1`) shows a "SULOCH…" sign, so it's held back from the gallery. Re-enable it in `src/data/gallery.ts` once the owner confirms it's this property.
 4. **Functions area photo:** if the covered open-air hall (`gallery-6`) is the functions area, it can replace the wave illustration on the Functions & Events card.
 5. **Missing photos:** `gallery-7` to `gallery-12` have no photos yet. They're hidden until supplied.
+5a. **Max guests per room:** ask the owner, then set `maxGuests` in `src/data/business.ts`. The line appears automatically.
 6. **Tamil review:** have a native Tamil speaker from the area (ideally the owner) read the Tamil text once.
 7. **Going live:** set `ALLOW_INDEXING=true` (and `SITE_URL` once a custom domain is attached) on Vercel. Until then the demo stays out of search results.
 8. **Validate after deployment** with Google's Rich Results Test, then submit the sitemap in Search Console.

@@ -1,8 +1,10 @@
 import { Check, type LucideIcon } from 'lucide-react';
 import type { ImageName } from '@/data/images';
 import { cn } from '@/utils/format';
+import { Button } from './Button';
 import { IconBadge, type IconBadgeTone } from './IconBadge';
 import { Photo } from './Photo';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 export type FacilityTone = 'sand' | 'ocean' | 'sea' | 'navy';
 
@@ -21,9 +23,11 @@ interface FacilityCardProps {
   /** Photo shown at the foot of the card; omit for the decorative wave panel. */
   image?: ImageName;
   imagePosition?: string;
+  /** Optional WhatsApp enquiry button shown at the foot of the card. */
+  action?: { href: string; label: string };
 }
 
-export function FacilityCard({ icon, title, items, tone, image, imagePosition }: FacilityCardProps) {
+export function FacilityCard({ icon, title, items, tone, image, imagePosition, action }: FacilityCardProps) {
   const s = surfaces[tone];
   const dark = tone === 'navy';
 
@@ -44,7 +48,8 @@ export function FacilityCard({ icon, title, items, tone, image, imagePosition }:
       </ul>
 
       <div className="mt-auto pt-7">
-        <div className="relative aspect-[16/9] overflow-hidden rounded-media">
+        {/* A card with an action button uses a slightly shorter media panel so it stays level with its neighbour. */}
+        <div className={cn('relative overflow-hidden rounded-media', action ? 'aspect-[21/9]' : 'aspect-[16/9]')}>
           {image ? (
             <Photo
               name={image}
@@ -55,6 +60,12 @@ export function FacilityCard({ icon, title, items, tone, image, imagePosition }:
             <WavePanel />
           )}
         </div>
+        {action && (
+          <Button href={action.href} external variant="whatsapp" icon={WhatsAppIcon} fullWidth className="mt-5">
+            {action.label}
+            <span className="sr-only"> – {title}</span>
+          </Button>
+        )}
       </div>
     </article>
   );

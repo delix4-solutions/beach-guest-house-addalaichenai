@@ -1,4 +1,4 @@
-import { DoorOpen, ShowerHead, Sunrise, type LucideIcon } from 'lucide-react';
+import { DoorOpen, ShowerHead, Sunrise, UsersRound, type LucideIcon } from 'lucide-react';
 import type { Room } from '@/data/business';
 import { useLanguage } from '@/hooks/useLanguage';
 import { fill, formatLKR } from '@/utils/format';
@@ -52,6 +52,17 @@ export function RoomCard({ room }: { room: Room }) {
         <div className="mt-6 border-t border-line pt-6">
           <p className="text-sm font-semibold text-sea-700">{t.rooms.included}</p>
           <ul className="mt-3 grid gap-3">
+            {room.maxGuests !== undefined && (
+              <li className="flex items-center gap-3 text-ink">
+                <span
+                  aria-hidden="true"
+                  className="inline-grid size-9 shrink-0 place-items-center rounded-xl bg-ocean-50 text-ocean-700"
+                >
+                  <UsersRound className="size-[1.125rem]" strokeWidth={1.75} />
+                </span>
+                {fill(t.rooms.maxGuests, { count: room.maxGuests })}
+              </li>
+            )}
             {features.map(({ key, icon: Icon }) => (
               <li key={key} className="flex items-center gap-3 text-ink">
                 <span

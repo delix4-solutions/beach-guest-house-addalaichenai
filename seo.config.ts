@@ -28,11 +28,22 @@ export function indexingAllowed(env: NodeJS.ProcessEnv = process.env): boolean {
   return env.ALLOW_INDEXING === 'true';
 }
 
-export function resolveSiteUrl(env: NodeJS.ProcessEnv = process.env): string | undefined {
+/** Public demo address. Override with SITE_URL once a custom domain is live. */
+export const DEFAULT_SITE_URL = 'https://beachguesthouse-addalaichenai.netlify.app';
+
+/**
+ * Absolute site URL for canonical / og:url / og:image (WhatsApp & Facebook link
+ * previews need absolute URLs). Order: explicit SITE_URL → Netlify's build-time
+ * URL (main address; becomes the custom domain once one is set) → Vercel's
+ * production domain → the demo default above (also covers drag-and-drop deploys).
+ */
+export function resolveSiteUrl(env: NodeJS.ProcessEnv = process.env): string {
   const raw =
     env.SITE_URL ||
-    (env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${env.VERCEL_PROJECT_PRODUCTION_URL}` : undefined);
-  return raw?.replace(/\/+$/, '');
+    (env.NETLIFY === 'true' && env.URL ? env.URL : undefined) ||
+    (env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${env.VERCEL_PROJECT_PRODUCTION_URL}` : undefined) ||
+    DEFAULT_SITE_URL;
+  return raw.replace(/\/+$/, '');
 }
 
 const roomNames = { ac: 'AC Room', nonac: 'Non-AC Room' } as const;
@@ -124,6 +135,7 @@ export function seoPlugin(): Plugin {
       return html
         .replaceAll('%META_TITLE%', META.title)
         .replaceAll('%META_DESCRIPTION%', META.description)
+        .replaceAll('%WHATSAPP_NUMBER%', business.whatsappNumber)
         .replace(
           '<!-- %SEO_ROBOTS% -->',
           allowIndexing

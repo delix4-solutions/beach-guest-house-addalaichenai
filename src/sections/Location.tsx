@@ -1,11 +1,12 @@
-import { ExternalLink, MapPin, Phone } from 'lucide-react';
+import { ExternalLink, MapPin, Phone, Star } from 'lucide-react';
 import { Button } from '@/components/Button';
 import { Section } from '@/components/Section';
 import { SectionHeading } from '@/components/SectionHeading';
 import { WhatsAppIcon } from '@/components/WhatsAppIcon';
 import { business, mapsEmbedUrl, sectionIds } from '@/data/business';
 import { useLanguage } from '@/hooks/useLanguage';
-import { whatsappUrl } from '@/utils/whatsapp';
+import { fill } from '@/utils/format';
+import { externalLinkProps, whatsappUrl } from '@/utils/whatsapp';
 
 export function Location() {
   const { t, lang } = useLanguage();
@@ -53,6 +54,24 @@ export function Location() {
                     </a>
                   </p>
                 </div>
+              </li>
+              <li className="flex items-center gap-4 p-5 sm:p-6">
+                <span
+                  aria-hidden="true"
+                  className="inline-grid size-11 shrink-0 place-items-center rounded-xl bg-amber-50 text-amber-500"
+                >
+                  <Star className="size-5 fill-current" strokeWidth={1.75} />
+                </span>
+                <a
+                  href={business.mapsUrl}
+                  {...externalLinkProps}
+                  className="inline-flex min-h-11 flex-wrap items-center gap-x-2 font-semibold text-navy-900 underline decoration-line underline-offset-4 hover:decoration-ocean-600"
+                >
+                  <span>{business.google.rating.toFixed(1)} ★</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{fill(t.footer.reviews, { count: business.google.reviewCount })}</span>
+                  <span className="sr-only"> ({t.common.opensInNewTab})</span>
+                </a>
               </li>
             </ul>
           </address>

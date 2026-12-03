@@ -35,11 +35,13 @@ export const galleryLayout: ReadonlyArray<{ name: ImageName; shape: TileShape }>
 export const SHOW_GALLERY_PLACEHOLDERS = false;
 
 /**
- * Supplied photos held back from the gallery until the owner confirms them.
- * gallery-1 (frontage at dusk) shows a "SULOCH…" sign – confirm it is this
- * property before re-enabling.
+ * Supplied photos held back from the gallery (remove a name to show it again).
+ * - gallery-1: frontage at dusk shows a "SULOCH…" sign – confirm it is this property.
+ * - gallery-3, gallery-4: dim, fisheye night shots dominated by the ceiling.
+ * - gallery-6: shot mostly of the roof structure.
+ * With these hidden the remaining tiles fill the grid exactly (4×4 desktop, 2×8 mobile).
  */
-export const HIDDEN_PHOTOS: readonly ImageName[] = ['gallery-1'];
+export const HIDDEN_PHOTOS: readonly ImageName[] = ['gallery-1', 'gallery-3', 'gallery-4', 'gallery-6'];
 
 export const galleryItems = galleryLayout.filter(
   (item) =>

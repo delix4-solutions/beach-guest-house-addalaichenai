@@ -4,6 +4,7 @@ import { Section } from '@/components/Section';
 import { SectionHeading } from '@/components/SectionHeading';
 import { sectionIds } from '@/data/business';
 import { useLanguage } from '@/hooks/useLanguage';
+import { whatsappUrl } from '@/utils/whatsapp';
 
 export function Facilities() {
   const { t } = useLanguage();
@@ -31,7 +32,13 @@ export function Facilities() {
           />
         </li>
         <li>
-          <FacilityCard icon={PartyPopper} tone="navy" title={f.functions.title} items={f.functions.items} />
+          <FacilityCard
+            icon={PartyPopper}
+            tone="navy"
+            title={f.functions.title}
+            items={f.functions.items}
+            action={{ href: whatsappUrl(t.whatsapp.functions), label: f.functions.cta }}
+          />
         </li>
       </ul>
     </Section>

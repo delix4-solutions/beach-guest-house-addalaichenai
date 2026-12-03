@@ -73,6 +73,7 @@ const en = {
     ac: 'AC Room',
     nonac: 'Non-AC Room',
     available: '{count} rooms available',
+    maxGuests: 'Up to {count} guests per room',
     included: 'Included',
     seaView: 'Sea view',
     balcony: 'Private balcony',
@@ -103,6 +104,7 @@ const en = {
         'Stage for small events',
         'Dedicated cooking area for large groups',
       ],
+      cta: 'Enquire on WhatsApp',
     },
   },
 
@@ -169,6 +171,7 @@ const en = {
     address: 'Addalaichenai, Ampara District, Sri Lanka',
     whatsapp: 'Message us on WhatsApp',
     maps: 'View on Google Maps',
+    reviews: 'Read our {count} reviews on Google',
     rights: '© {year} Beach Guest House. All rights reserved.',
     credit: 'Website by',
   },
@@ -205,6 +208,10 @@ const en = {
       "Hello! I'd like to book a Non-AC room at Beach Guest House, Addalaichenai.\n\n" +
       'Check-in date:\nCheck-out date:\nNumber of guests:\n\n' +
       'Please share the availability. Thank you!',
+    functions:
+      "Hello! I'd like to enquire about holding a small function or event at Beach Guest House, Addalaichenai.\n\n" +
+      'Type of event:\nDate:\nNumber of guests:\n\n' +
+      'Please share the details. Thank you!',
   },
 };
 
@@ -276,6 +283,7 @@ const ta: Translation = {
     ac: 'AC அறை',
     nonac: 'Non-AC அறை',
     available: '{count} அறைகள் உள்ளன',
+    maxGuests: 'ஒரு அறைக்கு அதிகபட்சம் {count} விருந்தினர்கள்',
     included: 'உள்ளடங்கியவை',
     seaView: 'கடல் காட்சி',
     balcony: 'தனிப்பட்ட பல்கனி',
@@ -310,6 +318,7 @@ const ta: Translation = {
         'சிறு நிகழ்ச்சிகளுக்கான மேடை',
         'பெரிய குழுக்களுக்கான தனிச் சமையல் பகுதி',
       ],
+      cta: 'WhatsApp மூலம் விசாரிக்க',
     },
   },
 
@@ -376,6 +385,7 @@ const ta: Translation = {
     address: 'அட்டாளைச்சேனை, அம்பாறை மாவட்டம், இலங்கை',
     whatsapp: 'WhatsApp-இல் செய்தி அனுப்ப',
     maps: 'Google Maps-இல் பார்க்க',
+    reviews: 'Google-இல் எங்கள் {count} மதிப்புரைகளைப் படியுங்கள்',
     rights: '© {year} Beach Guest House. அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.',
     credit: 'இணையதள வடிவமைப்பு:',
   },
@@ -410,6 +420,10 @@ const ta: Translation = {
       'வணக்கம்! அட்டாளைச்சேனை Beach Guest House-இல் ஒரு Non-AC அறையை முன்பதிவு செய்ய விரும்புகிறேன்.\n\n' +
       'வருகைத் திகதி:\nபுறப்படும் திகதி:\nவிருந்தினர் எண்ணிக்கை:\n\n' +
       'அறை கிடைக்குமா என்பதைத் தெரியப்படுத்துங்கள். நன்றி!',
+    functions:
+      'வணக்கம்! அட்டாளைச்சேனை Beach Guest House-இல் ஒரு சிறு நிகழ்வை நடத்துவது பற்றி அறிய விரும்புகிறேன்.\n\n' +
+      'நிகழ்வின் வகை:\nதிகதி:\nவிருந்தினர் எண்ணிக்கை:\n\n' +
+      'விவரங்களைத் தெரியப்படுத்துங்கள். நன்றி!',
   },
 };
 

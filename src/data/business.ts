@@ -5,6 +5,15 @@
  * Do not add addresses, coordinates, e-mails, opening hours, reviews,
  * room sizes, bed types or amenities that the owner has not confirmed.
  */
+/** The owner's real WhatsApp number (+94 77 230 9128). */
+const OWNER_WHATSAPP_NUMBER = '94772309128';
+
+/**
+ * Demo-period WhatsApp number (070 404 2422). While set, all WhatsApp buttons
+ * open this number instead of the owner's. Set to null before going live.
+ */
+const DEMO_WHATSAPP_NUMBER: string | null = '94704042422';
+
 export const business = {
   name: 'Beach Guest House',
   type: 'Beachfront Guest House',
@@ -17,8 +26,13 @@ export const business = {
 
   phoneDisplay: '+94 77 230 9128',
   phoneHref: 'tel:+94772309128',
-  /** International format, digits only – used by wa.me links. */
-  whatsappNumber: '94772309128',
+  /**
+   * Number every WhatsApp button opens (international format, digits only).
+   * DEMO: points at Delix4's demo number so test enquiries don't reach the owner.
+   * Going live: set DEMO_WHATSAPP_NUMBER (below) to null → owner's number is used.
+   */
+  whatsappNumber: DEMO_WHATSAPP_NUMBER ?? OWNER_WHATSAPP_NUMBER,
+  ownerWhatsappNumber: OWNER_WHATSAPP_NUMBER,
 
   mapsUrl: 'https://maps.app.goo.gl/S1YLirGRxwKfBYXJ8',
   /** Search query for the map embed – no invented coordinates. */
@@ -34,6 +48,7 @@ export const business = {
 
   credit: {
     name: 'Delix4 Software Solutions',
+    url: 'https://delix4.com',
   },
 } as const;
 
@@ -44,6 +59,11 @@ export interface Room {
   /** Price per night in Sri Lankan Rupees. */
   pricePerNight: number;
   available: number;
+  /**
+   * Maximum guests per room. Leave undefined until the owner confirms it –
+   * the room card only shows the line when a value is set.
+   */
+  maxGuests?: number;
 }
 
 export const rooms: readonly Room[] = [

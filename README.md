@@ -77,6 +77,11 @@ public/                   Static files (favicon, generated images)
 `en`, so the build fails if a Tamil string is missing. Business name, phone, URLs and brand names
 (WhatsApp, Google) are intentionally not translated.
 
+**WhatsApp number (demo mode)** → during the demo every WhatsApp button opens Delix4's demo number
+**070 404 2422** (`DEMO_WHATSAPP_NUMBER` in `src/data/business.ts`), so test enquiries don't reach the
+owner. Call links and the displayed phone number stay the owner's (+94 77 230 9128).
+**Before going live, set `DEMO_WHATSAPP_NUMBER = null`** → all buttons switch to the owner's number.
+
 **WhatsApp messages** → `whatsapp.general / ac / nonac` in `translations.ts`. Links are built with
 `encodeURIComponent` in `src/utils/whatsapp.ts`.
 
@@ -96,7 +101,16 @@ Two switches cover photos that aren't final yet:
   the right of `gallery-2`, `hall`, `room-ac` and `room-nonac` to remove an AI-editor mark (✦). Delete
   an entry once the owner supplies an unedited original.
 - **`HIDDEN_PHOTOS`** in `src/data/gallery.ts` keeps supplied photos out of the gallery. It currently
-  holds `gallery-1`, the frontage photo, pending the owner's confirmation of the signage.
+  holds:
+  - `gallery-1`, the frontage photo, pending the owner's confirmation of the signage;
+  - `gallery-3` and `gallery-4`, dim ceiling-heavy night shots;
+  - `gallery-6`, the roof structure.
+
+  The remaining 9 photos fill the grid exactly.
+
+**Room capacity.** Add `maxGuests` to a room in `src/data/business.ts`, e.g.
+`{ id: 'ac', pricePerNight: 6000, available: 5, maxGuests: 2 }`. The room card then shows
+"Up to 2 guests per room" in both languages. The line stays hidden until the owner confirms a number.
 
 ## SEO
 
@@ -107,10 +121,12 @@ Two switches cover photos that aren't final yet:
 - Title, description, Open Graph and Twitter tags are generated into `index.html` by `seo.config.ts`.
 - **LodgingBusiness JSON-LD** is built from `business.ts` at build time: name, phone, locality-level
   address, Google Maps link, check-in/out, price range, confirmed amenities and the two room offers.
-- **Site URL.** Canonical, `og:url`, absolute `og:image` and `sitemap.xml` need the public URL. Set
-  `SITE_URL=https://your-domain` as an environment variable. On Vercel this falls back automatically
-  to the project's production domain. Without a URL those tags are omitted rather than pointing at a
-  made-up domain.
+- **Site URL.** Canonical, `og:url` and the absolute `og:image` (needed for the WhatsApp / Facebook
+  link-preview photo) use the public URL, resolved in this order:
+  1. `SITE_URL`;
+  2. Netlify's build-time `URL`, which becomes the custom domain once one is set;
+  3. Vercel's production domain;
+  4. the demo default `https://beachguesthouse-addalaichenai.netlify.app` (`DEFAULT_SITE_URL` in `seo.config.ts`).
 - **Not included on purpose:** coordinates, street address, e-mail, opening hours, and
   `aggregateRating`. Google's guidelines don't allow a business to mark up third-party (Google) reviews
   about itself. The 4.2 ★ rating is shown visually and links to the Maps listing instead.
@@ -118,7 +134,23 @@ Two switches cover photos that aren't final yet:
 After deploying, validate with Google's [Rich Results Test](https://search.google.com/test/rich-results)
 and [Schema Markup Validator](https://validator.schema.org/).
 
-## Deploying to Vercel
+## Deploying to Netlify (current demo host)
+
+`netlify.toml` sets the build (`npm run build` → `dist`, Node 20) and caching headers.
+
+1. **Add new site → Import an existing project**, then pick this GitHub repository. No other settings are needed.
+2. **Site name:** go to **Site configuration → General → Site details → Change site name** and set
+   `beachguesthouse-addalaichenai`. The address becomes `https://beachguesthouse-addalaichenai.netlify.app`.
+3. **Redeploy:** **Deploys → Trigger deploy → Deploy site**, so the link-preview tags use the new address.
+4. **Check the preview:** paste the link into WhatsApp. It caches previews, so test with a fresh chat if needed.
+   You can also inspect it with Facebook's [Sharing Debugger](https://developers.facebook.com/tools/debug/).
+5. **Going live:**
+   1. In `src/data/business.ts`, set `DEMO_WHATSAPP_NUMBER = null` and push, so bookings reach the owner.
+   2. Add a custom domain under **Domain management**.
+   3. Under **Site configuration → Environment variables**, set `ALLOW_INDEXING=true`.
+   4. Redeploy.
+
+## Deploying to Vercel (alternative)
 
 1. Push the repository to GitHub/GitLab/Bitbucket.
 2. In Vercel: **Add New → Project → Import** the repository.

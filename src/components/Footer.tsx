@@ -1,5 +1,5 @@
 import type { MouseEvent } from 'react';
-import { MapPin, Phone } from 'lucide-react';
+import { MapPin, Phone, Star } from 'lucide-react';
 import { business } from '@/data/business';
 import { navItems } from '@/data/navigation';
 import { useLanguage } from '@/hooks/useLanguage';
@@ -75,16 +75,33 @@ export function Footer() {
                 <span className="sr-only"> ({t.common.opensInNewTab})</span>
               </a>
             </li>
+            <li>
+              <a href={business.mapsUrl} {...externalLinkProps} className={linkClass}>
+                <Star className="size-5 shrink-0 fill-amber-400 text-amber-400" strokeWidth={1.75} aria-hidden="true" />
+                <span>
+                  {business.google.rating.toFixed(1)} · {fill(t.footer.reviews, { count: business.google.reviewCount })}
+                </span>
+                <span className="sr-only"> ({t.common.opensInNewTab})</span>
+              </a>
+            </li>
           </ul>
         </div>
       </Container>
 
       {/* Extra bottom padding on phones keeps the floating WhatsApp button clear of the credits. */}
       <div className="border-t border-white/10">
-        <Container className="flex flex-col gap-2 py-6 pb-24 text-sm text-white/60 sm:flex-row sm:items-center sm:justify-between sm:pb-6">
+        <Container className="flex flex-col gap-2 py-6 pb-40 text-sm text-white/60 sm:flex-row sm:items-center sm:justify-between sm:pb-6">
           <p suppressHydrationWarning>{fill(t.footer.rights, { year })}</p>
           <p>
-            {t.footer.credit} <span className="font-semibold text-white/85">{business.credit.name}</span>
+            {t.footer.credit}{' '}
+            <a
+              href={business.credit.url}
+              {...externalLinkProps}
+              className="font-semibold text-white/85 underline decoration-white/30 underline-offset-4 transition-colors hover:text-white hover:decoration-white"
+            >
+              {business.credit.name}
+              <span className="sr-only"> ({t.common.opensInNewTab})</span>
+            </a>
           </p>
         </Container>
       </div>
