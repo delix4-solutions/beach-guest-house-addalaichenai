@@ -10,3 +10,6 @@ Thumbs.db
 .vscode/*
 !.vscode/extensions.json
 .vite
+
+# Owner-supplied originals (WhatsApp filenames) – the same photos live in images-src/
+Photoes/
