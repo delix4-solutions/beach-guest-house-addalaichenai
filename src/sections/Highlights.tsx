@@ -27,8 +27,12 @@ export function Highlights() {
             {t.highlights.title}
           </h2>
           <ul className="grid grid-cols-2 gap-x-3 gap-y-7 sm:grid-cols-3 sm:gap-x-6 lg:grid-cols-6 lg:gap-x-0 lg:divide-x lg:divide-line">
-            {items.map(({ key, icon }) => (
-              <li key={key} className="flex flex-col items-center gap-3 text-center lg:px-4">
+            {items.map(({ key, icon }, i) => (
+              <li
+                key={key}
+                style={{ animationDelay: `${260 + i * 70}ms` }}
+                className="flex animate-fade-up flex-col items-center gap-3 text-center lg:px-4"
+              >
                 <IconBadge icon={icon} tone="sea" />
                 <span className="text-base leading-snug font-medium text-balance text-navy-900 ta:text-[0.9375rem] ta:leading-normal">
                   {t.highlights[key]}

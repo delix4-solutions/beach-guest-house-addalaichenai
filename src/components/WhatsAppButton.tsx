@@ -17,6 +17,11 @@ export function WhatsAppButton() {
       aria-label={`${t.floating.label} (${t.common.opensInNewTab})`}
       className="group fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[calc(5rem+env(safe-area-inset-bottom))] z-40 inline-grid size-14 animate-fade-up place-items-center rounded-full bg-whatsapp text-navy-950 shadow-glow-whatsapp ring-4 ring-white/70 transition-[transform,background-color] duration-300 ease-soft [animation-delay:600ms] hover:scale-105 hover:bg-whatsapp-600 sm:right-6 sm:size-16"
     >
+      <span
+        aria-hidden="true"
+        data-inview="true"
+        className="cta-pulse pointer-events-none absolute inset-0 rounded-full border-2 border-whatsapp [animation-delay:2.2s]!"
+      />
       <WhatsAppIcon className="size-7 sm:size-8" />
       <span
         aria-hidden="true"

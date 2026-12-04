@@ -134,6 +134,15 @@ export function Navbar() {
             </button>
           </div>
         </Container>
+
+        {/* Thin tide line tracking reading progress – only on the solid bar (motion.css). */}
+        <span
+          aria-hidden="true"
+          className={cn(
+            'scroll-progress pointer-events-none absolute inset-x-0 bottom-0 h-0.5 bg-gradient-to-r from-sea-600 via-sea-300 to-ocean-600 transition-opacity duration-500',
+            solid ? 'opacity-100' : 'opacity-0',
+          )}
+        />
       </header>
 
       <MobileMenu

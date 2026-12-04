@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useState, type CSSProperties } from 'react';
 import { Expand } from 'lucide-react';
 import type { TileShape } from '@/data/gallery';
 import { altFor, type ImageName } from '@/data/images';
@@ -28,17 +28,22 @@ export function Gallery({ items }: GalleryProps) {
     <>
       <ul className="grid auto-rows-[9.5rem] grid-flow-dense grid-cols-2 gap-2.5 sm:auto-rows-[12rem] sm:gap-3 md:grid-cols-4 lg:auto-rows-[13.5rem] lg:gap-4">
         {items.map(({ name, shape }, i) => (
-          <li key={name} className={shapes[shape].tile}>
+          <li
+            key={name}
+            data-reveal="clip"
+            style={{ '--i': i % 4 } as CSSProperties}
+            className={shapes[shape].tile}
+          >
             <button
               type="button"
               onClick={() => setOpen(i)}
               aria-label={`${t.gallery.open}: ${altFor(t, name)}`}
-              className="group relative block size-full overflow-hidden rounded-media bg-navy-800 focus-visible:outline-offset-4"
+              className="group relative block size-full overflow-clip rounded-media bg-navy-800 focus-visible:outline-offset-4"
             >
               <Photo
                 name={name}
                 sizes={shapes[shape].sizes}
-                className="size-full transition-transform duration-700 ease-soft group-hover:scale-[1.05]"
+                className="size-full transition-[scale] duration-700 ease-soft group-hover:scale-[1.05]"
               />
               <span
                 aria-hidden="true"

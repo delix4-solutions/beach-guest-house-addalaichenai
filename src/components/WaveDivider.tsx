@@ -12,11 +12,12 @@ interface WaveDividerProps {
   className?: string;
 }
 
-/** Delicate two-layer wave separating two sections. Purely decorative. */
+/** Delicate two-layer wave separating two sections. Purely decorative; the back layer swells like a slow tide. */
 export function WaveDivider({ from = 'bg-white', to = 'text-sand-50', flip, overlay, className }: WaveDividerProps) {
   return (
     <div
       aria-hidden="true"
+      data-ambient
       className={cn(
         'leading-none',
         overlay ? 'pointer-events-none absolute inset-x-0 -bottom-px' : 'relative -my-px',
@@ -33,6 +34,7 @@ export function WaveDivider({ from = 'bg-white', to = 'text-sand-50', flip, over
         <path
           fill="currentColor"
           opacity="0.3"
+          className="tide-swell"
           d="M0 58c180-26 420-38 660-14s480 36 780 4v32H0Z"
         />
         <path fill="currentColor" d="M0 44c240 34 480 40 720 12S1200 6 1440 30v50H0Z" />

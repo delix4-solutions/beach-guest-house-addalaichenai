@@ -49,12 +49,12 @@ export function FacilityCard({ icon, title, items, tone, image, imagePosition, a
 
       <div className="mt-auto pt-7">
         {/* A card with an action button uses a slightly shorter media panel so it stays level with its neighbour. */}
-        <div className={cn('relative overflow-hidden rounded-media', action ? 'aspect-[21/9]' : 'aspect-[16/9]')}>
+        <div className={cn('relative overflow-clip rounded-media', action ? 'aspect-[21/9]' : 'aspect-[16/9]')}>
           {image ? (
             <Photo
               name={image}
               sizes="(min-width: 1024px) 560px, (min-width: 768px) 45vw, 100vw"
-              className={cn('size-full', imagePosition)}
+              className={cn('media-settle size-full', imagePosition)}
             />
           ) : (
             <WavePanel />

@@ -18,7 +18,7 @@ export function Location() {
         <div>
           <SectionHeading id="location-title" eyebrow={l.eyebrow} title={l.title} align="start" />
 
-          <address className="mt-8 not-italic">
+          <address data-reveal className="mt-8 not-italic">
             <ul className="card divide-y divide-line">
               <li className="flex gap-4 p-5 sm:p-6">
                 <span
@@ -76,7 +76,7 @@ export function Location() {
             </ul>
           </address>
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <div data-reveal className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Button href={business.mapsUrl} external variant="primary" icon={ExternalLink} iconPosition="end">
               {l.openMaps}
             </Button>
@@ -87,7 +87,7 @@ export function Location() {
         </div>
 
         {/* Fixed aspect ratio reserves space → no layout shift while the map loads. */}
-        <div className="relative aspect-[4/3] overflow-hidden rounded-card bg-sand-100 shadow-lift ring-1 ring-line sm:aspect-[16/10] lg:aspect-auto lg:h-[32rem]">
+        <div data-reveal className="relative aspect-[4/3] overflow-hidden rounded-card bg-sand-100 shadow-lift ring-1 ring-line sm:aspect-[16/10] lg:aspect-auto lg:h-[32rem]">
           <iframe
             key={lang}
             src={mapsEmbedUrl(lang)}

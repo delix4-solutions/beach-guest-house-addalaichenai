@@ -22,13 +22,14 @@ export function RoomCard({ room }: { room: Room }) {
   return (
     <article
       aria-labelledby={headingId}
-      className="group card flex h-full flex-col overflow-hidden transition-[box-shadow,transform] duration-500 ease-soft hover:-translate-y-1 hover:shadow-lift"
+      data-spotlight
+      className="group card relative flex h-full flex-col overflow-clip transition-[box-shadow,transform] duration-500 ease-soft hover:-translate-y-1 hover:shadow-lift"
     >
-      <div className="relative aspect-[3/2] overflow-hidden bg-sand-100">
+      <div className="relative aspect-[3/2] overflow-clip bg-sand-100">
         <Photo
           name={`room-${room.id}`}
           sizes="(min-width: 1024px) 500px, (min-width: 768px) 50vw, 100vw"
-          className="size-full object-[50%_60%] transition-transform duration-700 ease-soft group-hover:scale-[1.04]"
+          className="media-settle size-full object-[50%_60%] transition-[scale] duration-700 ease-soft group-hover:scale-[1.04]"
         />
         <p className="absolute top-4 left-4 inline-flex items-center gap-2 rounded-full bg-white/92 px-3.5 py-1.5 text-sm font-semibold text-navy-900 shadow-soft backdrop-blur-sm">
           <span aria-hidden="true" className="size-2 rounded-full bg-sea-600" />

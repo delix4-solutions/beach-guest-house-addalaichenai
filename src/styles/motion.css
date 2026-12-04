@@ -1,0 +1,332 @@
+/* ------------------------------------------------------------------
+   Motion system – "Tide & Light"
+
+   One coherent language for the whole page:
+   · Ambient   – sunlight drifting through the palms (hero), the tide gently
+                 swelling in every wave edge. Paused while off-screen.
+   · Narrative – blocks rise into place like an incoming tide as they scroll
+                 into view; the hero photo eases back (shallow parallax).
+   · Feedback  – WhatsApp sheen, a short pulse on the booking CTA, a soft
+                 sea-light spotlight under the pointer on cards.
+
+   Rules:
+   · Everything lives inside `prefers-reduced-motion: no-preference`.
+   · Scroll-linked effects use CSS scroll-driven animations only, so
+     pre-rendered content is never hidden waiting for JavaScript; browsers
+     without support simply show the static page.
+   · Only `transform`, `opacity` (and clip-path for gallery tiles) animate.
+     Tailwind v4 hover utilities use the separate `translate`/`scale`
+     properties, so they compose with these `transform` animations.
+------------------------------------------------------------------- */
+
+:root {
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* Section reveals */
+  --motion-reveal-distance: 2.25rem;
+  --motion-reveal-start: 1rem; /* scroll into view before a block starts moving */
+  --motion-reveal-span: 12rem; /* scroll distance over which it settles */
+  --motion-stagger: 2.5rem; /* extra scroll per sibling in the same row */
+
+  /* Ambient cycles */
+  --motion-tide: 9s;
+  --motion-light: 24s;
+
+  /* Hero parallax travel (fraction of the hero's height) */
+  --motion-parallax: 22%;
+}
+
+/* Static parts that are harmless without motion. */
+.wave-draw path {
+  stroke-dasharray: 1;
+}
+.scroll-progress {
+  display: none;
+}
+
+@keyframes tide-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, var(--motion-reveal-distance), 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes tide-clip {
+  from {
+    opacity: 0.35;
+    clip-path: inset(22% 0 0 0 round var(--radius-media));
+    transform: translate3d(0, 1.5rem, 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0 round var(--radius-media));
+    transform: none;
+  }
+}
+
+@keyframes media-settle {
+  from {
+    transform: scale(1.14);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes wave-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes hero-recede {
+  to {
+    transform: translate3d(0, var(--motion-parallax), 0);
+  }
+}
+
+@keyframes hero-copy-lift {
+  to {
+    opacity: 0;
+    transform: translate3d(0, -3.5rem, 0);
+  }
+}
+
+@keyframes progress-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes tide-swell {
+  from {
+    transform: scale(1.04, 0.78) translateX(-1%);
+  }
+  to {
+    transform: scale(1.04, 1.18) translateX(1%);
+  }
+}
+
+@keyframes line-bob {
+  from {
+    transform: translate3d(0, -0.6rem, 0);
+  }
+  to {
+    transform: translate3d(0, 0.6rem, 0);
+  }
+}
+
+@keyframes light-drift {
+  0% {
+    transform: translate3d(-6%, -4%, 0) scale(1);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translate3d(4%, 3%, 0) scale(1.12);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(-2%, 6%, 0) scale(0.96);
+    opacity: 0.8;
+  }
+}
+
+@keyframes radial-pulse {
+  from {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(1.35, 1.6);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* ---------------- Ambient ---------------- */
+
+  /* Sunlight through the palms – warm light pooling and drifting over the hero. */
+  .sun-light {
+    background:
+      radial-gradient(38% 46% at 24% 18%, rgb(255 214 153 / 0.42), transparent 70%),
+      radial-gradient(30% 36% at 62% 8%, rgb(255 236 200 / 0.3), transparent 72%);
+    mix-blend-mode: soft-light;
+    animation: light-drift var(--motion-light) var(--motion-ease-in-out) infinite alternate;
+    will-change: transform, opacity;
+  }
+
+  /* Back layer of every wave edge breathes like a slow tide. Front layer stays
+     put so it always meets the next section seamlessly. */
+  .tide-swell {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: tide-swell var(--motion-tide) var(--motion-ease-in-out) infinite alternate;
+  }
+
+  /* Booking band – wave lines bob at different rates. */
+  .line-bob {
+    animation: line-bob 7s var(--motion-ease-in-out) infinite alternate;
+  }
+  .line-bob:nth-child(2) {
+    animation-duration: 9s;
+    animation-delay: -3s;
+  }
+  .line-bob:nth-child(3) {
+    animation-duration: 11s;
+    animation-delay: -6s;
+  }
+
+  /* Gallery – a soft sea glow drifting behind the photographs. */
+  .sea-glow {
+    animation: light-drift calc(var(--motion-light) * 1.25) var(--motion-ease-in-out) infinite alternate;
+  }
+
+  /* Off-screen ambient loops are paused (data-inview is set by useAmbientMotion). */
+  [data-ambient][data-inview='false'],
+  [data-ambient][data-inview='false'] * {
+    animation-play-state: paused !important;
+  }
+
+  /* ---------------- Feedback ---------------- */
+
+  /* Hero eyebrow wave draws itself in on load. */
+  .wave-draw-load path {
+    animation: wave-draw 1.6s var(--motion-ease) 0.35s both;
+  }
+
+  /* WhatsApp buttons – a light sheen sweeps across on hover / focus. */
+  .btn-sheen {
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .btn-sheen::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(105deg, transparent 30%, rgb(255 255 255 / 0.5) 50%, transparent 70%);
+    transform: translateX(-130%);
+  }
+  .btn-sheen:is(:hover, :focus-visible)::after {
+    transform: translateX(130%);
+    transition: transform 0.9s var(--motion-ease);
+  }
+
+  /* A few calm pulses around a CTA – runs only once it is on screen. */
+  .cta-pulse {
+    animation: radial-pulse 2.6s var(--motion-ease) 0.5s 3 both;
+    animation-play-state: paused;
+  }
+  [data-inview='true'] .cta-pulse,
+  .cta-pulse[data-inview='true'] {
+    animation-play-state: running;
+  }
+
+  /* Sea-light spotlight that follows the pointer across a card. */
+  [data-spotlight] {
+    isolation: isolate;
+  }
+  [data-spotlight]::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      22rem circle at var(--spot-x, 50%) var(--spot-y, 0%),
+      rgb(94 234 212 / 0.2),
+      rgb(37 99 235 / 0.06) 45%,
+      transparent 70%
+    );
+    transition: opacity 0.45s var(--motion-ease);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    [data-spotlight]:hover::before {
+      opacity: 1;
+    }
+  }
+
+  /* ---------------- Narrative (scroll-driven) ---------------- */
+  @supports (animation-timeline: view()) {
+    /* Blocks rise into place as they enter the viewport. `--i` staggers
+       siblings that share a row. */
+    [data-reveal] {
+      animation-name: tide-rise;
+      animation-duration: auto;
+      animation-timing-function: var(--motion-ease);
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range:
+        entry calc(var(--motion-reveal-start) + var(--i, 0) * var(--motion-stagger))
+        entry calc(var(--motion-reveal-start) + var(--motion-reveal-span) + var(--i, 0) * var(--motion-stagger));
+    }
+    [data-reveal='clip'] {
+      animation-name: tide-clip;
+    }
+
+    /* Room / facility photos settle from a gentle zoom while scrolling past. */
+    .media-settle {
+      animation-name: media-settle;
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 55%;
+    }
+
+    /* Eyebrow wave marks draw as their heading arrives. */
+    .wave-draw:not(.wave-draw-load) path {
+      animation-name: wave-draw;
+      animation-duration: auto;
+      animation-timing-function: var(--motion-ease);
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+    }
+
+    /* Signature: the hero photo eases back while the copy lifts away. */
+    .hero-stage {
+      view-timeline-name: --hero;
+    }
+    .hero-parallax {
+      animation-name: hero-recede;
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --hero;
+      animation-range: exit 0% exit 100%;
+    }
+    .hero-copy {
+      animation-name: hero-copy-lift;
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --hero;
+      animation-range: exit 5% exit 60%;
+    }
+
+    /* A thin tide line along the bottom of the navbar tracks reading progress. */
+    .scroll-progress {
+      display: block;
+      transform-origin: 0 50%;
+      animation-name: progress-grow;
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}

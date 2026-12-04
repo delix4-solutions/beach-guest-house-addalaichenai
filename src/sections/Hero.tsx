@@ -28,16 +28,22 @@ export function Hero() {
     <section
       id={sectionIds.home}
       aria-labelledby="hero-title"
-      className="relative isolate flex min-h-[max(38rem,100svh)] items-end overflow-hidden bg-navy-950 text-white md:min-h-[max(42rem,94svh)]"
+      data-ambient
+      className="hero-stage relative isolate flex min-h-[max(38rem,100svh)] items-end overflow-hidden bg-navy-950 text-white md:min-h-[max(42rem,94svh)]"
     >
       {/* The headline is deliberately NOT animated in: it's the LCP element, so it must paint immediately. */}
       {/* Photo – on narrow portrait screens, keep the beach gate (centre of frame) in view. */}
-      <Photo
-        name="hero"
-        priority
-        sizes="100vw"
-        className="absolute inset-0 -z-20 size-full object-[52%_50%] animate-hero-zoom"
-      />
+      {/* Wrapper carries the scroll parallax; the <img> keeps its own load-in zoom. */}
+      <div className="hero-parallax absolute inset-0 -z-20">
+        <Photo
+          name="hero"
+          priority
+          sizes="100vw"
+          className="size-full object-[52%_50%] animate-hero-zoom"
+        />
+        {/* Ambient: warm sunlight drifting through the palms (motion.css). */}
+        <div aria-hidden="true" className="sun-light pointer-events-none absolute -inset-[10%]" />
+      </div>
 
       {/* Overlays: bottom fade for copy, side fade on wide screens, gentle top shade for the nav. */}
       <div
@@ -50,7 +56,7 @@ export function Hero() {
       />
 
       <Container className="pt-[calc(var(--nav-h)+3rem)] pb-28 sm:pb-32 md:pb-44">
-        <div className="max-w-3xl">
+        <div className="hero-copy max-w-3xl">
           <div className="animate-fade-up">
             <RatingBadge />
           </div>
@@ -58,7 +64,7 @@ export function Hero() {
           <p
             className="eyebrow mt-5 text-sea-100 sm:mt-6"
           >
-            <WaveMark className="h-2.5 w-7" />
+            <WaveMark draw="load" className="h-2.5 w-7" />
             {t.hero.eyebrow}
           </p>
 

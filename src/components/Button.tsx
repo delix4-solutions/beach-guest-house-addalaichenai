@@ -42,7 +42,7 @@ const sizes: Record<ButtonSize, string> = {
 
 const variants: Record<ButtonVariant, string> = {
   primary: 'bg-ocean-600 text-white shadow-soft hover:bg-ocean-700 hover:shadow-lift',
-  whatsapp: 'bg-whatsapp text-navy-950 shadow-glow-whatsapp hover:bg-whatsapp-600',
+  whatsapp: 'btn-sheen bg-whatsapp text-navy-950 shadow-glow-whatsapp hover:bg-whatsapp-600',
   navy: 'bg-navy-900 text-white shadow-soft hover:bg-navy-800 hover:shadow-lift',
   outline:
     'border border-navy-900/15 bg-white text-navy-900 hover:border-navy-900/35 hover:bg-sand-50',

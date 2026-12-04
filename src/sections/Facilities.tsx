@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { CarFront, CookingPot, PartyPopper, TreePalm } from 'lucide-react';
 import { FacilityCard } from '@/components/FacilityCard';
 import { Section } from '@/components/Section';
@@ -15,13 +16,13 @@ export function Facilities() {
       <SectionHeading id="facilities-title" eyebrow={f.eyebrow} title={f.title} />
 
       <ul className="mt-12 grid gap-5 md:mt-16 md:grid-cols-2 lg:gap-6">
-        <li>
+        <li data-reveal style={{ '--i': 0 } as CSSProperties}>
           <FacilityCard icon={CookingPot} tone="sand" title={f.kitchen.title} items={f.kitchen.items} image="kitchen" />
         </li>
-        <li>
+        <li data-reveal style={{ '--i': 1 } as CSSProperties}>
           <FacilityCard icon={CarFront} tone="ocean" title={f.parking.title} items={f.parking.items} image="parking" />
         </li>
-        <li>
+        <li data-reveal style={{ '--i': 0 } as CSSProperties}>
           <FacilityCard
             icon={TreePalm}
             tone="sea"
@@ -31,7 +32,7 @@ export function Facilities() {
             imagePosition="object-[50%_32%]"
           />
         </li>
-        <li>
+        <li data-reveal style={{ '--i': 1 } as CSSProperties}>
           <FacilityCard
             icon={PartyPopper}
             tone="navy"

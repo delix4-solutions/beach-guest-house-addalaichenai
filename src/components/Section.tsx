@@ -24,6 +24,8 @@ interface SectionProps {
   bleed?: boolean;
   /** Nav item to highlight while this section is in view (defaults to its id). */
   nav?: string;
+  /** Contains looping ambient motion – lets useAmbientMotion pause it off-screen. */
+  ambient?: boolean;
   children: ReactNode;
 }
 
@@ -37,6 +39,7 @@ export function Section({
   containerClassName,
   bleed,
   nav,
+  ambient,
   children,
 }: SectionProps) {
   const pad =
@@ -47,6 +50,7 @@ export function Section({
       id={id}
       aria-labelledby={labelledBy}
       data-nav={nav}
+      data-ambient={ambient || undefined}
       className={cn('relative', tones[tone], pad, className)}
     >
       {bleed ? children : <Container className={containerClassName}>{children}</Container>}

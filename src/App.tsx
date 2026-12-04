@@ -3,6 +3,7 @@ import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
 import { WaveDivider } from './components/WaveDivider';
 import { WhatsAppButton } from './components/WhatsAppButton';
+import { useAmbientMotion } from './hooks/useAmbientMotion';
 import { useLanguage } from './hooks/useLanguage';
 import { BookingCTA } from './sections/BookingCTA';
 import { CheckInOut } from './sections/CheckInOut';
@@ -21,6 +22,7 @@ import { Rooms } from './sections/Rooms';
  */
 export function App() {
   const { t } = useLanguage();
+  useAmbientMotion();
 
   // Pre-rendered markup has been hydrated / replaced – drop the marker that hides it for Tamil visitors.
   useEffect(() => document.getElementById('root')?.removeAttribute('data-ssr'), []);

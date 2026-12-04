@@ -28,6 +28,7 @@ export function SectionHeading({
   const onDark = tone === 'dark';
   return (
     <header
+      data-reveal
       className={cn(
         'flex max-w-2xl flex-col gap-4',
         align === 'center' ? 'mx-auto items-center text-center' : 'items-start text-start',
@@ -36,7 +37,7 @@ export function SectionHeading({
     >
       {eyebrow && (
         <p className={cn('eyebrow', onDark && 'text-sea-100')}>
-          <WaveMark className="h-2.5 w-7" />
+          <WaveMark draw="scroll" className="h-2.5 w-7" />
           {eyebrow}
         </p>
       )}

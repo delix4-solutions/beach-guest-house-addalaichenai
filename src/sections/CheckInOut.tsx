@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { Clock3 } from 'lucide-react';
 import { Section } from '@/components/Section';
 import { SectionHeading } from '@/components/SectionHeading';
@@ -20,9 +21,11 @@ export function CheckInOut() {
         <SectionHeading id="check-in-title" eyebrow={c.eyebrow} title={c.title} align="start" className="max-lg:mx-auto max-lg:items-center max-lg:text-center" />
 
         <ul className="grid gap-4 sm:grid-cols-2 sm:gap-5">
-          {cards.map(({ label, from, to, times, tone }) => (
+          {cards.map(({ label, from, to, times, tone }, i) => (
             <li
               key={label}
+              data-reveal
+              style={{ '--i': i } as CSSProperties}
               className={cn(
                 'flex items-start gap-5 rounded-card p-6 ring-1 ring-inset sm:flex-col sm:p-8',
                 tone === 'sea' ? 'bg-sea-50 ring-sea-100' : 'bg-ocean-50 ring-ocean-100',
